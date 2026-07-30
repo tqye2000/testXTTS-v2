@@ -1,0 +1,25 @@
+# Direct dependencies for TestXTTS-v2
+# Install with: pip install -r requirements.txt
+#
+# NOTE: torch/torchaudio are pinned to the CUDA 12.8 (cu128) build. If you don't
+# have a matching GPU/CUDA setup, install the appropriate build from
+# https://pytorch.org/get-started/locally/ instead.
+--extra-index-url https://download.pytorch.org/whl/cu128
+
+# XTTS-v2 text-to-speech (imported as `TTS`)
+coqui-tts==0.27.5
+
+# Deep learning runtime (CUDA 12.8 builds)
+torch==2.11.0+cu128
+torchaudio==2.11.0+cu128
+torchcodec==0.15.0
+
+# Audio IO for reading/writing WAV files (test.py)
+soundfile==0.14.0
+
+# YouTube audio download (download_audio.py)
+yt-dlp==2026.7.4
+
+# TLS trust / certificate handling for HTTPS downloads (download_audio.py)
+truststore==0.10.4
+certifi==2026.7.22
