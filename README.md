@@ -21,6 +21,7 @@ Voice cloning / text-to-speech experiments using [Coqui XTTS-v2](https://hugging
 | Path | Purpose |
 |---|---|
 | [test_xtts.py](test_xtts.py) | Main script: loads the XTTS-v2 model and synthesizes speech from text using a cloned reference voice. |
+| [streamlit_app.py](streamlit_app.py) | Streamlit UI for uploading reference clips, entering text, and generating downloadable audio. |
 | [download_audio.py](download_audio.py) | Downloads audio from a YouTube URL as a WAV file (for building reference voice samples). |
 | [extract_audio.py](extract_audio.py) | Cuts a start/end section out of an audio file (for trimming reference clips). |
 | `data/voice_samples/` | Reference voice `.wav` clips used for cloning. |
@@ -35,6 +36,13 @@ Run the synthesis script:
 python .\test_xtts.py
 ```
 
+Run the Streamlit app:
+```powershell
+python -m streamlit run .\streamlit_app.py
+```
+
+The UI accepts one or more WAV reference clips, pasted text, and a few XTTS-v2 tuning controls. Generated output is saved under `data/` with a timestamped filename, then shown in the app for playback and download. English and Chinese are the initial language options.
+
 Edit the `zw_text`, `speaker_wav`, and `language` values in [test_xtts.py](test_xtts.py) to change the input text and target voice. Key `synthesize()` options:
 
 - `speaker_wav` — path (or list of paths) to reference audio for voice cloning.
@@ -42,6 +50,8 @@ Edit the `zw_text`, `speaker_wav`, and `language` values in [test_xtts.py](test_
 - `gpt_cond_len` / `gpt_cond_chunk_len` / `max_ref_len` — how much reference audio is used for voice conditioning (more = better voice similarity, up to a point).
 - `speed` — playback tempo multiplier (1.0 = normal).
 - `temperature` / `top_k` / `top_p` — sampling randomness (lower = more consistent/closer to reference voice).
+
+For the Streamlit app, upload WAV files only. The app uses the same XTTS-v2 model files in `models/XTTS-v2/` and requires a CUDA-capable GPU, matching the command-line script.
 
 To build your own reference clips:
 ```powershell

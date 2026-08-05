@@ -20,6 +20,12 @@ soundfile==0.14.0
 # YouTube audio download (download_audio.py)
 yt-dlp==2026.7.4
 
+# Streamlit UI
+streamlit==1.48.0
+
+# Sentence splitting for long-text synthesis (enable_text_splitting)
+spacy[ja]==3.8.13
+
 # TLS trust / certificate handling for HTTPS downloads (download_audio.py)
 truststore==0.10.4
 certifi==2026.7.22
