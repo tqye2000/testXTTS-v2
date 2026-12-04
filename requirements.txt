@@ -20,6 +20,10 @@ soundfile==0.14.0
 # YouTube audio download (download_audio.py)
 yt-dlp==2026.7.4
 
+# Speech-to-text subtitles when a video has no caption tracks (download_audio.py)
+openai-whisper==20250625
+opencc-python-reimplemented==0.1.7
+
 # Streamlit UI
 streamlit==1.48.0
 

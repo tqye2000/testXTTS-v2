@@ -8,21 +8,39 @@ Examples:
     python extract_audio.py liu_1.wav 30 90 liu_clip.wav
     python extract_audio.py liu_1.wav 00:00:30 00:01:30
 
-Uses the bundled FFmpeg binaries in tools/ffmpeg-n7.1-latest-win64-gpl-shared-7.1
+Uses FFmpeg from PATH, D:/Tools/ffmpeg/bin, or the bundled tools directory
 to perform the extraction (no re-encoding, so it's fast and lossless).
 """
 
 import os
+import shutil
 import subprocess
 import sys
 
-_FFMPEG_BIN = os.path.join(
+_BUNDLED_FFMPEG_BIN = os.path.join(
     os.path.dirname(__file__),
     "tools",
     "ffmpeg-n7.1-latest-win64-gpl-shared-7.1",
     "bin",
 )
-_FFMPEG_EXE = os.path.join(_FFMPEG_BIN, "ffmpeg.exe")
+_FFMPEG_BIN = next(
+    (
+        path
+        for path in (_BUNDLED_FFMPEG_BIN, r"D:\Tools\ffmpeg\bin")
+        if os.path.isfile(os.path.join(path, "ffmpeg.exe"))
+    ),
+    None,
+)
+if _FFMPEG_BIN:
+    if hasattr(os, "add_dll_directory"):
+        os.add_dll_directory(_FFMPEG_BIN)
+    os.environ["PATH"] = _FFMPEG_BIN + os.pathsep + os.environ.get("PATH", "")
+
+_FFMPEG_EXE = (
+    os.path.join(_FFMPEG_BIN, "ffmpeg.exe")
+    if _FFMPEG_BIN
+    else shutil.which("ffmpeg") or "ffmpeg"
+)
 
 OUTPUT_DIR = os.path.join(os.path.dirname(__file__), "data", "voice_samples")
 
